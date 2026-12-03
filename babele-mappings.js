@@ -181,6 +181,16 @@ export function crucibleActions(actions, translation) {
           : effect
       ));
     }
+    const region = action.regionBehavior;
+    if (region && t.regionBehavior) {
+      const translated = {};
+      if (isStr(t.regionBehavior.name)) translated.name = t.regionBehavior.name;
+      const nested = region.system?.action;
+      if (isStr(nested?.id) && t.regionBehavior.actions?.[nested.id]) {
+        translated.system = { action: crucibleActions([nested], t.regionBehavior.actions)[0] };
+      }
+      if (Object.keys(translated).length) patch.regionBehavior = translated;
+    }
 
     return Object.keys(patch).length
       ? foundry.utils.mergeObject(action, patch, { inplace: false })
@@ -200,6 +210,13 @@ crucibleActions.extract = (actions) => {
     if (Array.isArray(a.effects) && a.effects.length) {
       const eff = a.effects.map((x) => (isStr(x?.name) ? { name: x.name } : {}));
       if (eff.some((x) => x.name)) e.effects = eff;
+    }
+    if (a.regionBehavior) {
+      const region = {};
+      if (isStr(a.regionBehavior.name)) region.name = a.regionBehavior.name;
+      const actions = crucibleActions.extract([a.regionBehavior.system?.action]);
+      if (actions) region.actions = actions;
+      if (Object.keys(region).length) e.regionBehavior = region;
     }
     if (Object.keys(e).length && !out[a.id]) out[a.id] = e;
   }

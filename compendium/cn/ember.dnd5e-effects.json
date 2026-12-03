@@ -101,6 +101,17 @@
     "Savanna Beast Training": {
       "name": "稀树草原驯兽训练 Savanna Beast Training",
       "description": "<p>野外生存者琳恩·佩拉塔向你传授了安抚卡里克斯稀树草原上的野兽并与之沟通的基本技巧。在进行驯兽检定、与在卡里克斯稀树草原遇到的生物类型为动物或野兽的生物互动时，你获得@Advantage[2]。</p>"
+    },
+    "Anti-Life Aura": {
+      "name": "反生命灵气 Anti-Life Aura"
+    },
+    "Contract Guarantor": {
+      "description": "<section class=\"block hazard\"><p>受沃尔凯兹契约约束的角色获得以下好处和惩罚，直至阿梅莉亚·纳克桑死亡：</p><ul><li><p><strong>镜中通道。</strong>角色位于附魔镜 5 英尺内时，可以使用一个魔法动作进入镜面，从格里姆霍尔德内任意另一面完好附魔镜的 5 英尺内一处未被占据的空间现身。角色首次与附魔镜互动时，便会自动得知其他所有此类镜子的位置。</p></li><li><p><strong>心灵纽带。</strong>角色与阿梅莉亚·纳克桑之间建立永久的心灵感应联结。只要角色身处格里姆霍尔德，阿梅莉亚就始终知道其所在之处。角色可以尝试与她交谈，但只会得到尖刻的辱骂。</p></li><li><p><strong>难敌阿梅莉亚。</strong>角色对抗阿梅莉亚·纳克桑造成的效果时，豁免检定受到 @Advantage[-2]。</p></li></ul></section>",
+      "name": "契约担保人 Contract Guarantor"
+    },
+    "Curse of Exsanguination": {
+      "description": "<p>古老的瓦伦血魔法渗入了你的身体，不断抽走你的生命力。若不能尽快找到解法，你必将衰竭而亡。</p><p>瓦伦血魔法古老而阴险，@UUID[Compendium.dnd5e.spells24.Item.phbsplRemoveCurs] 或类似效果无法终止这个诅咒。</p><p>你受到诅咒时，以及诅咒持续期间每天黎明时，你的生命值上限都会降低 [[/gmroll 3d6]]。</p><p>死于此诅咒的生物无法成为 @UUID[JournalEntry.emberAncestries0.JournalEntryPage.ip4nuWevdJr8zh5q]{魂缚者}，并会在 [[/gmroll 1d4]] 小时后以 @UUID[Actor.l7LyzJ2PD2C4o6MV]{斯卡利斯} 的形态复起。</p>",
+      "name": "失血诅咒 Curse of Exsanguination"
     }
   }
 }

@@ -49,7 +49,7 @@
       "actions": {
         "abyssalRemains": {
           "name": "深渊遗骸 Abyssal Remains",
-          "description": "<p>死亡时，@ref[actor.name]{生物}会化作一滩融化的暗影，从其所在位置向外蔓延成 4 英尺半径的区域。这层残渣会留存一个月，除非被以其他方式净除。</p><p>区域内的任何生物，或在后续回合进入该区域的生物，都必须承受一次针对其<strong>反射</strong>防御的攻击，否则将受到<strong>腐化</strong>伤害，并因此染上诅咒视觉。</p><p>受诅咒视觉影响期间，它们无法察觉昏暗光源，明亮光源在它们眼中也会显得昏暗。</p><p><strong>试玩测试说明</strong>：诅咒视觉尚未实现自动化，会在 Foundry VTT 版本 14 稳定之后的某个时间补上。</p>",
+          "description": "<p>@ref[actor.name]{该生物}死亡时会融成一滩暗影，向四周蔓延，半径为 4 英尺。残渣会留存一个月，除非提前净除。</p><p>位于区域内的生物，以及在后续回合进入区域的生物，都须抵抗一次针对其 @Rule[defense.reflex] 防御的攻击。未能抵抗者受到 @Rule[action.slight] @Rule[damageType.corruption] 伤害，并染上诅咒视觉。</p><p>受诅咒视觉影响时，生物无法察觉昏暗光源，明亮光源在其眼中也会显得昏暗。</p><p><strong>试玩测试说明</strong>：诅咒视觉尚未实现自动化，计划在 Foundry VTT 14 稳定版发布后补上。</p>",
           "condition": "死亡后立即触发",
           "effects": [
             {
@@ -161,10 +161,7 @@
       "name": "克雷维特 Crevvet",
       "description": "<section class=\"block readaloud\"><p>这种微小的六足啮齿动物浑身覆盖着浅灰色毛发，长着四只像闪耀祖母绿般颜色的黑亮小眼睛。它的前肢末端生着相当巨大的爪（尤其以它的体型而言），它用这些爪在崩碎的大地中来回掘洞穿行。</p></section>"
     },
-    "Echo": {
-      "name": "回响 Echo",
-      "description": "<p>深渊回响是纯粹邪恶的怪物，是来自余烬世界之外、怀着扭曲仇恨的存在。它们拥有残酷的基础智能，使其能够搜寻并猎杀余烬世界中的天然生物，在黑暗中伏击它们并将其撕碎。</p>"
-    },
+    "Echo": {},
     "Elemental Summoning": {
       "name": "元素召唤 Elemental Summoning",
       "description": "<p>该@ref[actor.name]{生物}能够召唤出其他较弱小的元素生物加入他们，成为其盟友。</p>",
@@ -195,7 +192,7 @@
       "actions": {
         "frenziedClaws": {
           "name": "狂乱之爪 Frenzied Claws",
-          "description": "<p>该@ref[actor.name]{生物}以狂乱的锋利爪发动连击。它用自己的爪进行三次打击。若其中任意一次结果为大成功，则其施加@Condition[bleeding]状态。</p>",
+          "description": "<p>@ref[actor.name]{该生物}挥动利爪，发起狂乱的连击，用爪发动三次 @Rule[action.slight] @Rule[action.strike]{打击}。任意一次取得 @Rule[dice.criticalSuccess] 时，目标陷入 @Condition[bleeding] 状态。</p>",
           "effects": [
             {
               "name": "狂乱之爪 Frenzied Claws"
@@ -210,7 +207,7 @@
       "actions": {
         "graspingForm": {
           "name": "擒握形态 Grasping Form",
-          "description": "<p>该生物以无数触须构成的团块抓握附近所有生物，其触感令你充满可怖的绝望，对<strong>士气</strong>造成<strong>寒冷</strong>伤害。每个目标都必须以<strong>反射</strong>躲开其抓握，否则陷入@Condition[restrained]]状态（挣脱需 4 点动作或 [[/skillCheck athletics 17]]）。</p><p>若该生物在以此方式擒抱着目标时移动，这些目标也会随之移动，以保持在该生物 15 英尺范围内。</p>",
+          "description": "<p>该生物伸出无数触须，抓向附近的所有生物。触须所及之处，可怕的绝望涌上心头，对 @Rule[resource.morale] 造成 @Rule[action.slight] @Rule[damageType.cold] 伤害。每个目标均须以 @Rule[defense.reflex] 躲开触须，否则陷入 @Condition[restrained] 状态（挣脱需耗费 4 点动作或通过 [[/skillCheck athletics 17]]）。</p><p>该生物移动时，以这种方式擒抱的目标也会随之移动，始终位于它的 15 英尺内。</p>",
           "effects": [
             {
               "name": "擒握形态 Grasping Form"
@@ -280,7 +277,7 @@
       "actions": {
         "oozeElectrifiedPseudopod": {
           "name": "带电拟足 Electrified Pseudopod",
-          "description": "<p>一次针对<strong>强韧</strong>的打击，可在彼此相距 3 英尺内的至多三个目标之间跳跃。此次<strong>虚弱</strong>攻击对<strong>士气</strong>造成<strong>电击</strong>伤害。</p><p>造成暴击时，施加<strong>感电</strong>状态，持续 2 个回合。</p>"
+          "description": "<p>发动一次针对 @Rule[defense.fortitude] 的 @Rule[action.strike]，电弧可在彼此相距 3 英尺内的至多三个目标之间跳跃。这次 @Rule[action.slight] 攻击对 @Rule[resource.morale] 造成 @Rule[damageType.electricity] 伤害。</p><p>取得 @Rule[dice.criticalSuccess] 时，目标陷入 @Condition[shocked] 状态，持续 2 回合。</p>"
         }
       }
     },
@@ -394,7 +391,7 @@
     },
     "Sight Without": {
       "name": "无视觉感知 Sight Without",
-      "description": "<p>该@ref[actor.name]{生物}没有眼睛、耳朵或嘴巴。它不会陷入@Condition[blinded]、@Condition[silenced]或@Condition[deafened]。它具有 60 英尺的盲视，并且可以与 120 英尺内任意一个或所有生物进行心灵感应交流。</p>"
+      "description": "<p>@ref[actor.name]{该生物}无需依靠视觉、听觉或声音来感知与交流。它不会陷入 @Condition[blinded]、@Condition[silenced] 或 @Condition[deafened] 状态。它拥有 60 英尺盲视，并能以心灵感应与 120 英尺内的任意一个或所有生物交谈。</p>"
     },
     "Sitherian": {
       "name": "西瑟里安 Sitherian",
@@ -410,7 +407,7 @@
       "actions": {
         "swallowedScreams": {
           "name": "被吞没的尖叫声 Swallowed Screams",
-          "description": "<p>@ref[actor.name]{该生物}对 30 英尺内单一目标的<strong>意志</strong>发动一次<strong>表演</strong>攻击；除非该攻击被抵抗，否则目标陷入@Condition[silenced]状态，持续 1 分钟。</p>",
+          "description": "<p>@ref[actor.name]{该生物}对 30 英尺内的单个目标发动一次<strong>欺瞒</strong>攻击，对抗目标的<strong>意志</strong>。若未能抵抗，目标陷入 @Condition[silenced] 状态，持续 1 分钟。</p>",
           "effects": [
             {
               "name": "被吞没的尖叫声 Swallowed Screams"
@@ -521,6 +518,21 @@
     "V'mar": {
       "name": "弗玛尔 V'mar",
       "description": "<p>弗玛尔被一道永无止境的诅咒永久扭曲，几乎无时无刻不活在狂怒与痛苦之中。它们被困在人型生物的智识与掠食者的饥渴之间，因而远离文明之地，试图抵抗自己那无法控制的嗜血欲望。然而，一旦真的遇上寻常凡人，它们便会先从高处尾随猎物，再带着残暴而狂乱的恶意发动袭击。</p>"
+    },
+    "Abyssal Echo": {
+      "description": "<p>深渊回响是纯粹邪恶的怪物，是来自余烬世界之外、怀着扭曲仇恨的存在。它们拥有残酷的基础智能，使其能够搜寻并猎杀余烬世界中的天然生物，在黑暗中伏击它们并将其撕碎。</p>",
+      "name": "深渊回响 Abyssal Echo"
+    },
+    "Fatal Contingency": {
+      "description": "<p>@ref[actor.name]{该生物}齿后藏着一颗装有腐蚀性毒药的炼金胶囊。陷入 @Condition[dead] 或 @Condition[broken] 状态时，它会咬破胶囊。腐蚀液将其口腔与咽喉一并蚀毁，令它当场毙命，再也无法接受盘问。</p><p>若它倒下时正处于 @Condition[stunned]、@Condition[paralyzed]、@Condition[restrained] 或 @Condition[incapacitated] 状态，就无法咬破胶囊。在它恢复行动之前，可以撬出胶囊。</p>",
+      "name": "致命应变 Fatal Contingency",
+      "actions": {
+        "fatalContingency": {
+          "condition": "该生物进入死亡状态。",
+          "description": "<p>@ref[actor.name]{该生物}口中开始冒出泡沫，发出嘶嘶声。酸液迅速蚀毁它的口腔和咽喉，散发出一股恶臭。</p>",
+          "name": "致命应变 Fatal Contingency"
+        }
+      }
     }
   }
 }

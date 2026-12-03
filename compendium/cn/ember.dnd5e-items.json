@@ -2,7 +2,19 @@
   "entries": {
     "V'mar Antlers": {
       "name": "弗玛尔鹿角 V'mar Antlers"
+    },
+    "Suarrok Eye": {
+      "name": "苏阿罗克之眼 Suarrok Eye"
+    },
+    "Suarrok Plumage": {
+      "name": "苏阿罗克羽饰 Suarrok Plumage"
+    },
+    "Vile Dragon Molt": {
+      "name": "邪龙蜕皮 Vile Dragon Molt"
     }
   },
-  "label": "余烬物品 Ember Items"
+  "label": "余烬物品 Ember Items",
+  "folders": {
+    "Ingredients": "材料"
+  }
 }

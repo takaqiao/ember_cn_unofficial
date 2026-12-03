@@ -177,7 +177,7 @@
         },
         "auraBoundless": {
           "name": "无垠 Boundless",
-          "description": "<p>持续 6 轮，你可以飞行，且不会陷入@Condition[slowed]、@Condition[prone]、@Condition[restrained]、@Condition[staggered]、@Condition[stunned] 或 @Condition[paralyzed] 状态。无垠生效期间，你使用<strong>风暴</strong>符文施放的所有法术都获得<strong>强化</strong>。</p>",
+          "description": "<p>持续 6 轮，你可以飞行，且不会陷入 @Condition[slowed]、@Condition[prone]、@Condition[restrained]、@Condition[staggered]、@Condition[stunned] 或 @Condition[paralyzed] 状态。无垠生效期间，你使用<strong>风暴</strong>符文施放的所有法术都具有 @Rule[action.massive] 效果。</p>",
           "effects": [
             {
               "name": "无垠 Boundless"
@@ -271,7 +271,7 @@
         },
         "coraGraviturgicCrush": {
           "name": "重力挤压 Graviturgic Crush",
-          "description": "<p>你制造出一个引力漩涡，攻击其中所有生物的<strong>强韧</strong>。未能抵抗者会被拉向中心，承受<strong>强化</strong>的<strong>钝击</strong>伤害，并陷入@Condition[staggered]状态。此动作以你<strong>力量</strong>、<strong>坚韧</strong>或<strong>智力</strong>中最高的属性进行成长。</p>"
+          "description": "<p>你制造出一个引力漩涡，攻击区域内所有生物的 @Rule[defense.fortitude]。未能抵抗者会被拉向中心，受到 @Rule[action.massive] @Rule[damageType.bludgeoning] 伤害，并陷入 @Condition[staggered] 状态。此动作随你的 @Rule[ability.strength]、@Rule[ability.toughness] 或 @Rule[ability.intellect] 中最高的属性成长。</p>"
         }
       }
     },
@@ -430,7 +430,7 @@
         },
         "luxarumTyraphicCrusade": {
           "name": "提拉法远征 Tyraphic Crusade",
-          "description": "<p>你跃入空中，降落在 120 英尺内你能看见的一点。10 英尺爆破范围内的所有生物都会面临一次针对其<strong>反射</strong>的<strong>强化</strong>攻击，并承受<strong>光耀</strong>伤害。每有一个目标受到伤害，你便获得 <strong>+1 动作</strong>。原本已处于@Condition[exposed]状态的受伤目标会陷入@Condition[stunned]状态，持续 1 轮。此动作以你<strong>力量</strong>、<strong>坚韧</strong>或<strong>敏捷</strong>中最高的属性进行成长。</p>"
+          "description": "<p>你跃向空中，在 120 英尺内可见的一点落地。10 英尺爆破范围内的所有生物都会遭到一次针对其 @Rule[defense.reflex] 的 @Rule[action.massive] 攻击，造成 @Rule[damageType.radiant] 伤害。每有一个目标受到伤害，你便获得 @Rule[resource.action]{+1 动作}。原本已处于 @Condition[exposed] 状态的受伤目标会陷入 @Condition[stunned] 状态，持续 1 轮。此动作随你的 @Rule[ability.strength]、@Rule[ability.toughness] 或 @Rule[ability.dexterity] 中最高的属性成长。</p>"
         }
       }
     },
@@ -440,12 +440,12 @@
       "actions": {
         "mayisRestorativeRedirection": {
           "name": "疗愈导流 Restorative Redirection",
-          "description": "<p>当你抵抗一次来袭的<strong>法术</strong>时，你把被抵抗掉的部分法术能量导向 30 英尺内你能看见的一名盟友，为其提供<strong>虚弱</strong>程度的恢复，恢复的资源与原法术所针对的资源相同。此动作以你<strong>感知</strong>、<strong>存在</strong>或<strong>智力</strong>中最高的属性进行成长。</p>",
+          "description": "<p>当你成功抵抗来袭的<strong>法术</strong>时，可以将其部分能量转移给 30 英尺内可见的一名盟友，使其获得 @Rule[action.slight] 恢复，恢复的资源与原法术针对的资源相同。此动作随你的 @Rule[ability.wisdom]、@Rule[ability.presence] 或 @Rule[ability.intellect] 中最高的属性成长。</p>",
           "condition": "你抵抗了一次来袭的法术。"
         },
         "mayisRestorationOfTheDeep": {
           "name": "深渊疗愈 Restoration of the Deep",
-          "description": "<p>你释放出一道 30 英尺长、20 英尺宽的净化水流。区域内的盟友获得<strong>强化</strong>程度的<strong>生命值</strong>恢复，并立即被净除所有持续伤害类效果。此动作以你<strong>感知</strong>、<strong>存在</strong>或<strong>智力</strong>中最高的属性进行成长。</p>"
+          "description": "<p>你释放出一道长 30 英尺、宽 20 英尺的净化水流。区域内的盟友获得 @Rule[action.massive] 的 @Rule[resource.health] 恢复，并立即净除所有持续造成伤害的效果。此动作随你的 @Rule[ability.wisdom]、@Rule[ability.presence] 或 @Rule[ability.intellect] 中最高的属性成长。</p>"
         }
       }
     },
@@ -479,7 +479,7 @@
         },
         "orbisPandemonium": {
           "name": "群魔乱舞 Pandemonium",
-          "description": "<p>迷乱的灵体袭向区域内的所有敌人，攻击其<strong>意志</strong>，对<strong>士气</strong>造成<strong>强化</strong>的灵能伤害，并施加@Condition[confused]状态。此动作以你<strong>感知</strong>、<strong>存在</strong>或<strong>智力</strong>中最高的属性进行成长。</p>"
+          "description": "<p>令人迷乱的灵体袭向区域内的所有敌人，攻击其 @Rule[defense.willpower]，对其 @Rule[resource.morale] 造成 @Rule[action.massive] @Rule[damageType.psychic] 伤害，并施加 @Condition[confused] 状态。此动作随你的 @Rule[ability.wisdom]、@Rule[ability.presence] 或 @Rule[ability.intellect] 中最高的属性成长。</p>"
         }
       }
     },
@@ -518,7 +518,7 @@
       "actions": {
         "ragenFurnaceBlast": {
           "name": "熔炉爆燃 Furnace Blast",
-          "description": "<p>当你被打击或法术造成暴击时，你以拉根之火的烈度爆发开来，对 3 英尺内所有生物的<strong>强韧</strong>发动一次<strong>虚弱</strong>攻击，造成<strong>火焰</strong>伤害并施加@Condition[disoriented]状态。正如风箱助燃，任何处于@Condition[burning]状态的受伤目标会立刻承受其全部剩余的持续伤害，并不再@Condition[burning]。此动作以你<strong>力量</strong>、<strong>坚韧</strong>或<strong>敏捷</strong>中最高的属性进行成长。</p>",
+          "description": "<p>当你被打击或法术暴击时，拉根的烈火从你身上喷涌而出，对 3 英尺内所有生物发动一次针对其 @Rule[defense.fortitude] 的 @Rule[action.slight] 攻击，造成 @Rule[damageType.fire] 伤害并施加 @Condition[disoriented] 状态。如同风箱助燃，任何已处于 @Condition[burning] 状态的受伤目标会立即承受全部剩余的持续伤害，随后结束 @Condition[burning] 状态。此动作随你的 @Rule[ability.strength]、@Rule[ability.toughness] 或 @Rule[ability.dexterity] 中最高的属性成长。</p>",
           "condition": "你被打击或法术造成了暴击。"
         },
         "ragenImmolatingRejuvenation": {

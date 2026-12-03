@@ -16,6 +16,25 @@
       "description": {
         "public": "<p>弗玛尔的硬化鹿角，其中灌注的魔法能量使它们能够抵御物理伤害。</p>"
       }
+    },
+    "Suarrok Eye": {
+      "name": "苏阿罗克之眼 Suarrok Eye",
+      "description": {
+        "private": "<p>从幼年苏阿罗克身上获得的眼睛具有<strong>次级</strong>附魔，而从成年苏阿罗克身上获得的眼睛则提供<strong>高等</strong>附魔。</p>",
+        "public": "<p>一只强大苏阿罗克的独眼。</p>"
+      }
+    },
+    "Suarrok Plumage": {
+      "name": "苏阿罗克羽饰 Suarrok Plumage",
+      "description": {
+        "public": "<p>苏阿罗克的羽毛粗硬如鬃，看似轻盈，却出奇耐用。</p>"
+      }
+    },
+    "Vile Dragon Molt": {
+      "name": "邪龙蜕皮 Vile Dragon Molt",
+      "description": {
+        "public": "<p>从邪龙蜕下的旧皮上裁出的一大片浅色鳞革。它柔韧而又异常结实，是制作护甲和其他穿戴装备的稀有材料。</p>"
+      }
     }
   }
 }

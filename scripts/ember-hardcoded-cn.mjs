@@ -198,6 +198,7 @@ const MOON_NAMES = {
  * （那边 Ember 自己拼英文 label）。其余 23 条是 ember.mjs:126693 起用裸英文 label 注册的，两边都活。
  */
 const LANGUAGES = {
+  "Moiré": "莫伊雷语",
   // ⚠ `Common` 在本文件里**有意两译**：这里是语言名＝通用语，RARITIES 那张表里是稀有度＝常见。
   //   同理 `Draconic`（语言＝龙语 / 术士起源＝龙脉）。B 段会报成「.mjs 内部同英文异译」，不是缺陷。
   "Common": "通用语",
@@ -425,6 +426,7 @@ const MOODS = {
 //   · `Citadel of Fire`（:17147）：新音景，与 :12566 那条编排名同串，按上面的约定只在本表定义。
 //   · `Primordis Combat`（:16870）：0.6.2 就有的组名，此前漏登。
 const SOUNDSCAPE_GROUPS = {
+  "Gothic Boss Combat": "哥特式首领战",
   "Abyssal Combat": "深渊战斗",
   "Aedir Theme": "艾迪尔主题",
   "Ancient Ruins": "远古遗迹",                    // 也是编排名（7 条同串之一）
@@ -583,6 +585,26 @@ const SOUNDSCAPE_GROUPS = {
 //   "Invalid Vista Configuration JSON provided.": "提供的远景配置 JSON 无效。",                    // 34768
 //   "Special Effects": "特殊效果",   ← 页签改名为 Effects，已由 lang 键 EMBER.VISTA.TABS.vignettes 接手
 const ARRANGEMENTS = {
+  "Mistwalk": "雾行",
+  "Grimhold": "格里姆霍尔德",
+  "Opaline Eyrie": "欧泊鹰巢",
+  "Throm's Pyre": "索罗姆的火葬堆",
+  "Khar'keledor": "卡尔凯勒多尔",
+  "Khar'koridax": "卡尔科里达克斯",
+  "Helkas After Attack": "遇袭后的赫尔卡斯",
+  "Barrows": "古冢",
+  "Barrows Tension": "古冢 · 紧张",
+  "Barrows Day": "古冢 · 白天",
+  "Barrows Night": "古冢 · 夜晚",
+  "Mistwalk Day": "雾行 · 白天",
+  "Mistwalk Night": "雾行 · 夜晚",
+  "Opaline Eyrie Day": "欧泊鹰巢 · 白天",
+  "Opaline Eyrie Night": "欧泊鹰巢 · 夜晚",
+  "Throm's Pyre Day": "索罗姆的火葬堆 · 白天",
+  "Throm's Pyre Night": "索罗姆的火葬堆 · 夜晚",
+  "Gothic Boss Combat - Main": "哥特式首领战 · 主旋律",
+  "Gothic Boss Combat - Spooky": "哥特式首领战 · 阴森",
+  "Gothic Boss Combat - Atonal": "哥特式首领战 · 无调性",
   "Underwater Dungeon": "水下地下城",
   "Caryx Savanna Day": "卡里克斯稀树草原 · 白天",
   "Caryx Savanna Night": "卡里克斯稀树草原 · 夜晚",
@@ -1126,6 +1148,8 @@ const DIALOG_TITLE_I18N = [
  * 行末是 modules/ember/scripts/ember.mjs 的行号。
  */
 const DIALOG_UI = {
+  "Activate Steam Cleansing": "启动蒸汽净化",
+  "This mechanism has already been activated.": "该机关已经启动。",
   // 同调短名：`Activate Attunement: X` 那个框的正文里，label 被 <strong> 单独切成一个文本节点
   // （ember.mjs:3134），只能靠这张作用域表接住。放在最前面，后面的显式键优先级更高。
   ...ATTUNEMENTS,
@@ -1647,6 +1671,7 @@ const CRYSTAL_BODY_NAMES = [...Object.keys(CRYSTAL_BODIES), ...Object.values(CRY
 
 /** 需要按模式改写的（保留其中的动态部分） */
 const PATTERNS = [
+  { re: /^Close Valve \((\d+) of (\d+)\)$/, cn: (m) => `关闭阀门（${m[1]} / ${m[2]}）` },
   // `Result of X` **只在 dnd5e 分支产出**（ember.mjs:22909/22912，crucible 分支走
   // 22910/22913 直接输出 Critical Failure / Critical Success，那两串在 EXACT 里）。
   // 上游 enrichCriticalResult（:22905-22913）先 `dc = Number(dc)` 再 `if (!Number.isInteger(dc)) return match`，
@@ -2291,6 +2316,14 @@ const EMBER_WINDOW_UI = {
  * 行末是 modules/ember/scripts/ember.mjs 的行号（ember 0.6.1）。
  */
 const TOKEN_MAKER_UI = {
+  "Automatic Equipment Sync": "自动同步装备",
+  "Automatic Equipment Sync: On": "自动同步装备：开启",
+  "Automatic Equipment Sync: Off": "自动同步装备：关闭",
+  "Synced to equipment": "已与装备同步",
+  "Equipment Sync": "装备同步",
+  "Depict the actor's equipped items on its randomized tokens, in place of random equipment parts.": "生成随机指示物时，使用角色实际穿戴的装备代替随机装备部件。",
+  "Apply these filters whenever this actor's token is randomized. Explicit part choices below take priority.": "每次为该角色生成随机指示物时应用这些筛选条件。下方明确指定的部件优先。",
+  "Undead Giant": "不死巨人",
   // ── 颜色槽 82 条 ──（`Eyes` / `Horns` 与图层名共用，见表头注释；末尾 5 条是 2026-08-22 补的构装体专属槽；
   //    `Markings` 是 Ember 0.6.3 新增的）
   "Alloy": "合金",                    // :55755
@@ -2589,6 +2622,59 @@ const TOKEN_MAKER_UI = {
  *   这种短词一旦漏到全局，会去吃别的模块的文本。
  */
 const TOKEN_MAKER_PART_IDS = {
+  "HoodHandsMasked": "手形面具兜帽",
+  "HoodSkullMasked": "骷髅面具兜帽",
+  "AmeliaNecrosis": "阿梅莉亚的坏死斑",
+  "ClothArchaicCultist": "古式邪教徒布衣",
+  "VestLaced": "系带背心",
+  "SleeveAdorned": "饰纹衣袖",
+  "SleeveOrnate": "华丽衣袖",
+  "WrapsArchaic": "古式缠布",
+  "BeltDaggerClothSkull": "带匕首与头骨的布腰带",
+  "SkirtOverflowingOrnate": "华丽宽摆长裙",
+  "SkirtOverflowing": "宽摆长裙",
+  "LeggingsOrnateBackwards": "华丽护腿 · 后撤",
+  "LeggingsOrnateNeutral": "华丽护腿 · 常态",
+  "LeggingsOrnateSitting": "华丽护腿 · 坐姿",
+  "LeggingsOrnateForward": "华丽护腿 · 前跨",
+  "HeelOrnate": "华丽高跟鞋",
+  "TasselsScrolls": "流苏与卷轴",
+  "RapierAmeliaNaxaan": "阿梅莉亚·纳克桑的刺剑",
+  "RapierAmeliaNaxaanGlow": "阿梅莉亚·纳克桑的刺剑 · 发光",
+  "BandedBuns": "束带发髻",
+  "BandedBunsNaxan": "纳克桑式束带发髻",
+  "AmeliaNaxan": "阿梅莉亚·纳克桑",
+  "Fierce": "凶狠",
+  "BrokenJaw": "断颌",
+  "BrokenSkull": "碎裂颅骨",
+  "Desicated": "干瘪",
+  "Full": "完整",
+  "Blind": "失明",
+  "Torn": "破损",
+  "Partial": "局部",
+  "WildSpotty": "蓬乱斑驳",
+  "WoundFrontal": "正面伤口",
+  "WildPatchy": "蓬乱斑秃",
+  "WildSparse": "蓬乱稀疏",
+  "Dead": "枯死",
+  "Dead2": "枯死 2",
+  "PlateBroken": "破损板甲",
+  "ScaleBroken": "破损鳞甲",
+  "ShirtTorn": "撕裂的衬衣",
+  "HelmBoneBroken": "破损骨盔",
+  "TuskBroken": "断裂獠牙",
+  "BracerLeatherTorn": "撕裂的皮护腕",
+  "AxeStoneOrnateStandard": "华饰石斧 · 标准",
+  "ClubStoneHeavyStandard": "重型石棒 · 标准",
+  "SickleBone": "骨镰",
+  "SwordBone": "骨剑",
+  "SwordBoneBroken": "断裂骨剑",
+  "SwordJawbone": "颌骨剑",
+  "SwordJawboneBroken": "断裂颌骨剑",
+  "UndeadBackward": "不死生物后撤",
+  "UndeadForward": "不死生物前跨",
+  "UndeadNeutral": "不死生物常态",
+  "UndeadSitting": "不死生物坐姿",
   "1Pattern1": "1 纹样 1", "1Pattern2": "1 纹样 2", "1Pattern3": "1 纹样 3", "1Tongue": "吐舌 1",
   "2Pattern1": "2 纹样 1", "2Pattern2": "2 纹样 2", "2Pattern3": "2 纹样 3", "Abyssal": "深渊",
   "Abyssal1": "深渊 1", "Abyssal2": "深渊 2", "Abyssal3": "深渊 3", "Abyssal4": "深渊 4",
@@ -3085,6 +3171,13 @@ function translateTokenMakerParts(root) {
 
 /** Ember 自己弹的框：作用域表要把「对话框专用」和「Ember 窗口通用」两张合起来用 */
 const EMBER_DIALOG_UI = {...DIALOG_UI, ...EMBER_WINDOW_UI};
+const CORPSE_MOUND_CHOICES = {
+  "Sepulchral Mauler": "陵寝撕裂者",
+  "Varún Gravewalker": "瓦伦墓行者",
+  "Skallith Heroes": "斯卡利斯英雄",
+  "Skallith Squad": "斯卡利斯小队",
+  "Skallith Dregs": "斯卡利斯残众",
+};
 
 /**
  * 指示物制作器那两个窗口用的表：Ember 窗口通用表 ＋ 上面那张只在这里生效的数据层表。
@@ -3355,6 +3448,8 @@ const NOTIFICATIONS = {
 
 /** 带插值的提示语。同样只在 translateNotification 里查，不进全局 PATTERNS。 */
 const NOTIFICATION_PATTERNS = [
+  { re: /^Corpse mound "(corpseMound(?:0[1-9]|10))" has no Region to spawn its encounter within\.$/,
+    cn: (m) => `尸堆「${m[1]}」没有可布置遭遇的区域。` },
   { re: /^Actor "(.+)" records no Culture and Path to rebuild from\.$/s,
     cn: (m) => `角色「${m[1]}」没有可用于重建背景的文化和道途记录。` },
   { re: /^Background components "(.+)" could not be resolved\.$/s,
@@ -3752,7 +3847,7 @@ function patchEnrichers() {
  * 注意 `Thieves' Cant` 的 key 是 `cant` 不是 `thieves`。
  */
 const EMBER_LANGUAGE_KEYS = new Set([
-  "arcden", "cascal", "forest", "hardac", "imperial", "solical", "mithia", "luma", "kaziric",
+  "arcden", "cascal", "forest", "hardac", "imperial", "solical", "mithia", "luma", "moire", "kaziric",
   "scripta", "wyrdic", "pathward", "scor", "towyr", "windclaw", "abyssal", "draconic", "druidic",
   "lunix", "caligon", "eonic", "harmos", "cant"
 ]);
@@ -3824,12 +3919,9 @@ function patchNotifications() {
   if (!n || typeof n.notify !== "function") return warn("找不到 ui.notifications.notify，提示语补丁跳过。");
   const original = n.notify;
   n.notify = function (message, type, options) {
-    // `localize: true` 的那几条传的是 i18n 键（ember.mjs:24053 / 121506 / 121538 / 129796），
-    // 归 lang/cn.json 管，这里一律不碰。
-    // 注：core 的 notify 是**无条件**跑 `_loc(message, format)` 的（notifications.mjs:121），
-    // localize 选项只影响 clean，所以即便漏了这道判断，键形字符串也查不中我们的表；
-    // 显式跳过只是把意图写清楚。
-    if (typeof message === "string" && !options?.localize) message = translateNotification(message);
+    // Area Schematic 的复制通知直接传语言键，未设置核心所需的 localize 选项。
+    if (message === "AREA_SCHEMATIC.ENCOUNTER.CaptureCopied") options = {...options, localize: true};
+    else if (typeof message === "string" && !options?.localize) message = translateNotification(message);
     return original.call(this, message, type, options);
   };
   log("已包住 ui.notifications.notify。");
@@ -4045,6 +4137,7 @@ function patchVistaPlacementSchema() {
  * `divider` 是 `<h2 class="divider">` 那种分隔标题，不是横线，故作「分隔标题」。
  */
 const PROSEMIRROR_BLOCK_TITLES = {
+  "insert-block-translation": "翻译区块",
   "insert-block-readaloud": "朗读区块",
   "insert-block-hazard": "危害区块",
   "insert-block-exploration": "探索区块",
@@ -4064,9 +4157,12 @@ const PROSEMIRROR_BLOCK_TITLES = {
 };
 
 function patchProseMirrorBlocks() {
-  // CDT 没装 / 世界不在 debug 模式时上游根本不会注册，这不是异常，静默返回。
-  const blocks = globalThis.CONFIG?.CDT?.PROSEMIRROR?.blocks;
-  if (!Array.isArray(blocks)) return;
+  // 旧版把模板放在 CDT 中，0.6.4 起改用核心编辑器的 Ember 子菜单。
+  const emberMenu = globalThis.CONFIG?.TextEditor?.inserts?.find(entry => entry.action === "ember");
+  if (emberMenu?.title === "Ember") emberMenu.title = "余烬";
+  const blocks = [emberMenu?.children, globalThis.CONFIG?.CDT?.PROSEMIRROR?.blocks]
+    .filter(Array.isArray).flat();
+  if (!blocks.length) return;
 
   let patched = 0;
   for (const block of blocks) {
@@ -4076,8 +4172,15 @@ function patchProseMirrorBlocks() {
         .replace("<summary>Collapsible Section Title</summary>", "<summary>可折叠区块标题</summary>")
         .replace("<p>Collapsible section content.</p>", "<p>可折叠区块内容。</p>");
     }
+    if (block?.action === "insert-block-translation" && typeof block.html === "string") {
+      block.html = block.html
+        .replace("<selection>Context shared to chat with each translation.</selection>", "<selection>每次发送译文至聊天栏时附带的背景说明。</selection>")
+        .replace("<p>Basic meaning criteria (optional row)</p>", "<p>理解大意的条件（可选行）</p>")
+        .replace("<p>Basic meaning.</p>", "<p>大意。</p>")
+        .replace("<p>Full translation.</p>", "<p>完整译文。</p>");
+    }
     const cn = PROSEMIRROR_BLOCK_TITLES[block?.action];
-    // 只认 Ember 自己注册的 action，且只在 title 还是英文时改（幂等）
+    // 菜单项沿用 Ember 注册的 action。
     if (cn && typeof block.title === "string" && block.title !== cn) {
       block.title = cn;
       patched += 1;
@@ -4085,7 +4188,7 @@ function patchProseMirrorBlocks() {
   }
   const total = Object.keys(PROSEMIRROR_BLOCK_TITLES).length;
   if (patched) log(`ProseMirror 模板块菜单：改写 ${patched}/${total} 条标题。`);
-  else warn(`CONFIG.CDT.PROSEMIRROR.blocks 在，但没认出 Ember 的 ${total} 条模板块（上游改过 action？）。`);
+  else if (!blocks.some(block => PROSEMIRROR_BLOCK_TITLES[block?.action])) warn("未找到已登记的 Ember 模板块。");
 }
 
 
@@ -4135,6 +4238,10 @@ function patchCoefficientValidation() {
 
 
 const SCENE_CONFIG_LABELS = {
+  emberVistaMistwa: ["Vista: Mistwalk", "远景：雾行"],
+  emberBarrowsBiom: ["Barrows", "古冢"],
+  emberGrimhold000: ["Grimhold", "格里姆霍尔德"],
+  emberKhasharDeep: ["Kha'shar Deeps", "卡沙尔深渊"],
   emberAllFableKee: ["Vista: All Fable Keep", "远景：万寓堡"],
   emberTempleTides: ["Temple of the Tides", "潮汐神殿"],
   emberTombUnifier: ["Tomb of the Unifiers", "统合者之墓"],
@@ -4149,6 +4256,183 @@ const SCENE_CONFIG_LABELS = {
 
 // 同名素材在其他远景中可能含义不同，因此同时限定场景、素材 ID 和原标签。
 const VISTA_ASSET_LABELS = {
+  emberVistaMistwa: {
+    Background: ["Ground, Back", "地面 · 后"],
+    BackgroundDistant: ["Backdrop", "背景幕"],
+    BackgroundFire: ["Distant Flames", "远处火焰"],
+    BackgroundFireSmoke: ["Distant Smoke", "远处浓烟"],
+    BodiesBGLeftB: ["Bodies, Left Back", "尸体 · 左后"],
+    BodiesBGLeftF: ["Bodies, Left Front", "尸体 · 左前"],
+    BodiesBGRightB: ["Bodies, Right Back", "尸体 · 右后"],
+    BodiesBGRightF: ["Bodies, Right Front", "尸体 · 右前"],
+    BodiesDiasFront: ["Bodies, Front", "尸体 · 前"],
+    BodiesDiasLeft: ["Bodies, Left", "尸体 · 左"],
+    BodiesDiasRight: ["Bodies, Right", "尸体 · 右"],
+    BodiesDiasTop: ["Bodies, Top", "尸体 · 上"],
+    BodiesFGCenter: ["Bodies, Center", "尸体 · 中央"],
+    BodiesFGLeft: ["Bodies, Left", "尸体 · 左"],
+    BodiesFGRight: ["Bodies, Right", "尸体 · 右"],
+    BodiesMGCenter: ["Bodies, Center", "尸体 · 中央"],
+    BodiesMGLeft: ["Bodies, Left", "尸体 · 左"],
+    BodiesMGRight: ["Bodies, Right", "尸体 · 右"],
+    BrazierStand: ["Toppled Brazier Stand", "倒下的火盆架"],
+    BrazierToppled: ["Toppled Brazier", "倾覆的火盆"],
+    BuildingFG1: ["Building", "建筑"],
+    BuildingMG1: ["Buildings 1", "建筑群 1"],
+    BuildingMG2: ["Buildings 2", "建筑群 2"],
+    BuildingsBG1: ["Buildings 1", "建筑群 1"],
+    BuildingsBG2: ["Buildings 2", "建筑群 2"],
+    BuildingsBG3: ["Buildings 3", "建筑群 3"],
+    BuildingsDistant1: ["Distant Buildings 1", "远处建筑群 1"],
+    BuildingsDistant2: ["Distant Buildings 2", "远处建筑群 2"],
+    BurningCorpses1: ["Burning Corpses 1", "燃烧的尸体 1"],
+    BurningCorpses1Smoke: ["Burning Corpses 1 (smoke)", "燃烧的尸体 1（烟雾）"],
+    BurningCorpses2: ["Burning Corpses 2", "燃烧的尸体 2"],
+    BurningCorpses3: ["Burning Corpses 3", "燃烧的尸体 3"],
+    BurningCorpses3Smoke: ["Burning Corpses 3 (smoke)", "燃烧的尸体 3（烟雾）"],
+    BurningCorpses4: ["Burning Corpses 4", "燃烧的尸体 4"],
+    BurningCorpses4Smoke: ["Burning Corpses 4 (smoke)", "燃烧的尸体 4（烟雾）"],
+    BurningCorpses5: ["Burning Corpses 5", "燃烧的尸体 5"],
+    BurningCorpses5Smoke: ["Burning Corpses 5 (smoke)", "燃烧的尸体 5（烟雾）"],
+    CarnageFG: ["Carnage", "屠戮现场"],
+    CarnageMG1: ["Carnage 1", "屠戮现场 1"],
+    CarnageMG2: ["Carnage 2", "屠戮现场 2"],
+    CarnageMG3: ["Carnage 3", "屠戮现场 3"],
+    CollapsedTable: ["Collapsed Table", "倒塌的桌子"],
+    CollapsedTableCarnage: ["Collapsed Table (blood)", "倒塌的桌子（血迹）"],
+    DebrisFG1: ["Debris 1", "残骸 1"],
+    DebrisFG2: ["Debris 2", "残骸 2"],
+    Dias: ["Dias", "高台"],
+    DiasBlood: ["Dias (blood)", "高台（血迹）"],
+    DiasDebris: ["Dias Debris", "高台碎屑"],
+    Foreground: ["Ground, Front", "地面 · 前"],
+    ForegroundBlood: ["Ground, Front (blood)", "地面 · 前（血迹）"],
+    ForegroundBrokenPalisades: ["Foreground Palisades", "前景木栅"],
+    GiantBones: ["Giant Bones", "巨人骸骨"],
+    GiantBonesGlow: ["Giant Bones (glow)", "巨人骸骨（发光）"],
+    Midground: ["Ground, Mid", "地面 · 中"],
+    MidgroundBlood: ["Ground, Mid (blood)", "地面 · 中（血迹）"],
+    SkyHaze: ["Sky Haze", "空中薄霭"],
+    Tent: ["Tent", "帐篷"],
+    TentArrows: ["Tent Arrows", "帐篷上的箭矢"],
+    TreeFG: ["Tree", "树"],
+  },
+  emberVistaBarrow: {
+    BaForegroundLedge1: ["Foreground 1", "前景 1"],
+    BaForegroundLedge2: ["Foreground 2", "前景 2"],
+    MountainsideClearingBarrows: ["Mountain Clearing", "山间空地"],
+    MountainJaggedAerie: ["Jagged Aerie", "嶙峋山巅鹰巢"],
+    MountainJaggedPeaks: ["Jagged Peaks", "嶙峋群峰"],
+    MountainJaggedRange: ["Jagged Range", "嶙峋山脉"],
+    MountainJaggedRidge: ["Jagged Ridge", "嶙峋山脊"],
+    MountainJaggedRise: ["Jagged Rise", "嶙峋高地"],
+    MountainsideCaveBarrows: ["Mountain Cave", "山洞"],
+    MountainExpanseBarrows: ["Mountain Expanse", "连绵群山"],
+    MountainHillBarrows: ["Mountain Hill", "山丘"],
+    MountainSpineBarrows: ["Mountain Spine", "山脊"],
+    MountainSummitBarrows: ["Mountain Summit", "山顶"],
+    MountainVersatile1Barrows: ["Versatile Mountain 1", "通用山体 1"],
+    MountainVersatile2Barrows: ["Versatile Mountain 2", "通用山体 2"],
+    GrimholdDistant: ["Grimhold", "格里姆霍尔德"],
+    OrbisShrine: ["Opaline Shrine", "欧泊神龛"],
+    GrassFillerLDeadShaded: ["Grass Filler L", "填充草丛 大"],
+    GrassFillerLDead: ["Grass Filler L (simple)", "填充草丛 大（简化）"],
+    GrassFillerMDeadShaded: ["Grass Filler M", "填充草丛 中"],
+    GrassFillerMDead: ["Grass Filler M (simple)", "填充草丛 中（简化）"],
+    GrassFillerSDeadShaded: ["Grass Filler S", "填充草丛 小"],
+    GrassFillerSDead: ["Grass Filler S (simple)", "填充草丛 小（简化）"],
+    GrassShortDeadShaded: ["Grass Short", "矮草"],
+    GrassShortDead: ["Grass Short (simple)", "矮草（简化）"],
+    GrassTallDeadShaded: ["Grass Tall", "高草"],
+    GrassTallDead: ["Grass Tall (simple)", "高草（简化）"],
+    GrassWindsweptDeadShaded: ["Grass Windswept", "风吹草丛"],
+    GrassWindsweptDead: ["Grass Windswept (simple)", "风吹草丛（简化）"],
+    GrassTuftRockyXLDead: ["Grass Tuft XL", "一簇草 特大"],
+    GrassTuftRockyLDead: ["Grass Tuft L", "一簇草 大"],
+    GrassTuftRockyMDead: ["Grass Tuft M", "一簇草 中"],
+    GrassTuftRockySDead: ["Grass Tuft S", "一簇草 小"],
+    GrassTuftRockyXSDead: ["Grass Tuft XS", "一簇草 特小"],
+    ScragwoodTreeL: ["Scragwood Tree L", "矮瘦树 大"],
+    ScragwoodTreeM: ["Scragwood Tree M", "矮瘦树 中"],
+    ScragwoodTreeS: ["Scragwood Tree S", "矮瘦树 小"],
+    TreeDeadCurledPale: ["Dead Curled Tree, Pale", "浅色扭曲枯树"],
+    TreeDeadLeaningDark: ["Dead Leaning Tree, Dark", "深色倾斜枯树"],
+    TreeDeadStumpGrassyDark: ["Dead Grassy Stump, Dark", "深色长草枯树桩"],
+    TreeDeadStumpPale: ["Dead Stump, Pale", "浅色枯树桩"],
+    TreeDeadStuntedDark: ["Dead Stunted Tree, Dark", "深色矮枯树"],
+    TwigPlantLDusty: ["Twiggy Plant, L", "枝条繁密的植物 大"],
+    TwigPlantMDusty: ["Twiggy Plant, M", "枝条繁密的植物 中"],
+    TwigPlantSDusty: ["Twiggy Plant, S", "枝条繁密的植物 小"],
+    TwigsBundleBleached: ["Twig Bundle", "成捆细枝"],
+    TwigsLongBleached: ["Twig Long", "长细枝"],
+    TwigsShortBleached: ["Twig Short", "短细枝"],
+    TwigsStackBleached: ["Twig Stack", "成堆细枝"],
+    TwigsThickBleached: ["Twig Thick", "粗枝"],
+    TwigsThinBleached: ["Twig Thin", "细枝"],
+    BrambleEndLDull: ["Bamble End, L", "荆棘末端 大"],
+    BrambleEndSDull: ["Bamble End, S", "荆棘末端 小"],
+    BrambleGraspingDull: ["Bramble Patch, Grasping", "勾人的荆棘丛"],
+    BrambleLoopLDull: ["Bamble Loop, L", "环形荆棘 大"],
+    BrambleLoopSDull: ["Bamble Loop, S", "环形荆棘 小"],
+    BrambleVinesDull: ["Bramble Patch, Entwined", "交缠的荆棘丛"],
+    Root1Dusty: ["Root 1", "树根 1"],
+    Root2Dusty: ["Root 2", "树根 2"],
+    RootsGroundedBleached: ["Grounded Roots", "贴地树根"],
+    Thicketshrub: ["Thicket Shrub", "茂密灌木"],
+    GourdCarvedWeenOrange: ["Carved Gourd, Orange", "橙色雕花葫芦"],
+    ShrubScrubbyLRuddy: ["Scrubby Shrub, Large", "低矮灌木 · 大"],
+    ShrubScrubbySRuddy: ["Scrubby Shrub, Small", "低矮灌木 · 小"],
+    RockAngularSGrayDark: ["Angular Rock (short)", "棱角岩石 · 低"],
+    RockAngularLGrayDark: ["Angular Rock (tall)", "棱角岩石 · 高"],
+    RockBlockySGrayDark: ["Blocky Rock (short)", "块状岩石 · 低"],
+    RockBlockyLGrayDark: ["Blocky Rock (tall)", "块状岩石 · 高"],
+    RockSmall1GrayDark: ["Small Rock 1", "小岩石 1"],
+    RockSmall2GrayDark: ["Small Rock 2", "小岩石 2"],
+    RockSmall3GrayDark: ["Small Rock 3", "小岩石 3"],
+    RockPebbles1GrayDark: ["Pebble Cluster 1", "碎石堆 1"],
+    RockPebbles2GrayDark: ["Pebble Cluster 2", "碎石堆 2"],
+    CrystalGeodeBarrows: ["Crystal Geode", "水晶晶洞"],
+    CrystalMoundBarrows: ["Crystal Mound", "水晶堆"],
+    CrystalPiecesBarrows: ["Crystal Shards", "水晶碎片"],
+    CrystalRidgeBarrows: ["Crystal Ridge", "水晶山脊"],
+    CrystalShardBarrows: ["Crystal Shard", "水晶碎片"],
+    CrystalTallBarrows: ["Crystal Spike", "水晶尖刺"],
+    BonesAncientFemur: ["Ancient Femur", "远古股骨"],
+    BonesAncientRibs1A: ["Ancient Ribs (left), A", "远古肋骨 · 左 A"],
+    BonesAncientRibs1B: ["Ancient Ribs (left), B", "远古肋骨 · 左 B"],
+    BonesAncientRibs1C: ["Ancient Ribs (left), C", "远古肋骨 · 左 C"],
+    BonesAncientRibs1D: ["Ancient Ribs (left), D1", "远古肋骨 · 左 D1"],
+    BonesAncientRibs1Dalt: ["Ancient Ribs (left), D2", "远古肋骨 · 左 D2"],
+    BonesAncientRibs2A: ["Ancient Ribs (right), A", "远古肋骨 · 右 A"],
+    BonesAncientRibs2B: ["Ancient Ribs (right), B", "远古肋骨 · 右 B"],
+    BonesAncientRibs2C: ["Ancient Ribs (right), C", "远古肋骨 · 右 C"],
+    BonesAncientRibs2D: ["Ancient Ribs (right), D", "远古肋骨 · 右 D"],
+    BonesAncientSpine: ["Ancient Spine", "远古脊骨"],
+    BonesAncientTuskLong: ["Ancient Tusk A", "远古獠牙 A"],
+    BonesAncientTuskShort: ["Ancient Tusk B", "远古獠牙 B"],
+    VarunCarinLarge: ["Cairn, L", "石冢 大"],
+    VarunCarinSmall: ["Cairn, S", "石冢 小"],
+    VarunChimeSetFlat: ["Chime Set, Wide", "宽排风铃"],
+    VarunChimeSetRound: ["Chime Set, Round", "环形风铃"],
+    VarunChimeSetSkull: ["Chime Set, Skull", "头骨风铃组"],
+    VarunChimeSingleDisc: ["Chime, Disc", "圆盘风铃"],
+    VarunChimeSingleTusk: ["Chime, Tusk", "獠牙风铃"],
+    VarunMarkerHollow: ["Stone Marker, Hollow", "中空路标石"],
+    VarunMarkerLeaning: ["Stone Marker, Leaning", "倾斜路标石"],
+    VarunMarkerNarrow: ["Stone Marker, Narrow", "窄路标石"],
+    VarunMarkerSmall: ["Stone Marker, Small", "小路标石"],
+    VarunMarkerUpright: ["Stone Marker, Upright", "直立路标石"],
+    VarunMarkerWide: ["Stone Marker, Wide", "宽路标石"],
+    VarunMenhir: ["Moonwalker Menhir", "月行者立石"],
+    RuinsRubble1Shent: ["Rubble 1", "碎石 1"],
+    RuinsRubble2Shent: ["Rubble 2", "碎石 2"],
+    RuinsRubble3Shent: ["Rubble 3", "碎石 3"],
+    RuinsRubble4Shent: ["Rubble 4", "碎石 4"],
+    RuinsRubble5Shent: ["Rubble 5", "碎石 5"],
+    RuinsShentWeatheredPillar: ["Broken Shent Pillar", "断裂的申特石柱"],
+    RuinsShentWeatheredRelief: ["Buried Shent Relief", "掩埋的申特浮雕"],
+    RuinsShentWeatheredWall: ["Crumbling Shent Wall", "坍塌的申特墙壁"],
+  },
   emberAllFableKee: {
     BackgroundWalls: ["Background Walls", "背景墙壁"],
     BackgroundWindows: ["Background Windows", "背景窗户"],
@@ -4418,7 +4702,67 @@ const VISTA_ASSET_LABELS = {
   },
 };
 
+const SCHEMATIC_CONTROL_LABELS = {
+  emberArcturiJail: {"Crumbling Prison Wall": "摇摇欲坠的监狱墙壁", Intact: "完好", Crumbled: "已坍塌",
+    "Cell Door Levers": "牢门拉杆", Shut: "紧闭", Open: "开启"},
+  emberBarrowsBiom: {Intact: "完好", Disturbed: "已翻动",
+    ...Object.fromEntries(Array.from("ABCDEFGHIJ", letter => [`Corpse Mound ${letter}`, `尸堆 ${letter}`]))},
+  emberKharkoridax: {"Sarcophagus Lid": "石棺盖", Closed: "关闭", Open: "开启"}
+};
+
+const SCHEMATIC_FRAME_LABELS = {
+  emberGrimhold000: {
+    BasementGroundTopLeft: ["Basement Ground - Top Left", "地下室地面 · 左上"],
+    BasementGroundTopRight: ["Basement Ground - Top Right", "地下室地面 · 右上"],
+    BasementGroundBottomLeft: ["Basement Ground - Bottom Left", "地下室地面 · 左下"],
+    BasementForegroundTopLeft: ["Basement Foreground - Top Left", "地下室前景 · 左上"],
+    BasementForegroundTopRight: ["Basement Foreground - Top Right", "地下室前景 · 右上"],
+    BasementForegroundBottomLeft: ["Basement Foreground - Bottom Left", "地下室前景 · 左下"],
+    GroundBackgroundTopLeft: ["Ground Background - Top Left", "地面层背景 · 左上"],
+    GroundBackgroundTopRight: ["Ground Background - Top Right", "地面层背景 · 右上"],
+    GroundBackgroundBottomLeft: ["Ground Background - Bottom Left", "地面层背景 · 左下"],
+    GroundBackgroundBottomRight: ["Ground Background - Bottom Right", "地面层背景 · 右下"],
+    GroundForegroundTopLeft: ["Ground Foreground - Top Left", "地面层前景 · 左上"],
+    GroundForegroundTopRight: ["Ground Foreground - Top Right", "地面层前景 · 右上"],
+    GroundForegroundBottomLeft: ["Ground Foreground - Bottom Left", "地面层前景 · 左下"],
+    TopBackgroundTopLeft: ["Top Background - Top Left", "顶层背景 · 左上"],
+    TopBackgroundTopRight: ["Top Background - Top Right", "顶层背景 · 右上"],
+    TopBackgroundBottomLeft: ["Top Background - Bottom Left", "顶层背景 · 左下"],
+    TopForegroundTopLeft: ["Top Foreground - Top Left", "顶层前景 · 左上"],
+    TopForegroundTopRight: ["Top Foreground - Top Right", "顶层前景 · 右上"],
+    TopForegroundBottomLeft: ["Top Foreground - Bottom Left", "顶层前景 · 左下"],
+    DistantMountainLeft: ["Distant Mountain - Left", "远山 · 左"],
+    DistantMountainRight: ["Distant Mountain - Right", "远山 · 右"]
+  },
+  emberKharkoridax: {
+    VarunTombBG: ["Tomb Background", "墓室背景"],
+    VarunTombFG: ["Tomb Foreground", "墓室前景"],
+    VarunTombBasementBG: ["Ritual Chamber Background", "仪式室背景"],
+    VarunTombBasementFG: ["Ritual Chamber Foreground", "仪式室前景"]
+  },
+};
+
+function patchSchematicLabels() {
+  const areas = globalThis.ember?.scenes?.areas;
+  if (!areas) return;
+  for (const [sceneId, labels] of Object.entries(SCHEMATIC_CONTROL_LABELS)) {
+    for (const control of Object.values(areas[sceneId]?.interactables ?? {})) {
+      if (Object.hasOwn(labels, control.label)) control.label = labels[control.label];
+      for (const state of Object.values(control.system?.states ?? {})) {
+        if (Object.hasOwn(labels, state.label)) state.label = labels[state.label];
+      }
+    }
+  }
+  for (const [sceneId, labels] of Object.entries(SCHEMATIC_FRAME_LABELS)) {
+    const frames = areas[sceneId]?.spritesheets?.default?.frames;
+    for (const [key, [en, cn]] of Object.entries(labels)) {
+      if (frames?.[key]?.label === en) frames[key].label = cn;
+    }
+  }
+}
+
 function patchSceneConfigLabels() {
+  patchSchematicLabels();
   const scenes = globalThis.ember?.scenes;
   for (const [id, [en, cn]] of Object.entries(SCENE_CONFIG_LABELS)) {
     const config = scenes?.all?.[id];
@@ -4674,6 +5018,10 @@ function patchRenderedApplications() {
         if (id === "DialogV2" || /(^|\s)dialog(\s|$)/.test(cls)) {
           const title = root.querySelector?.(".window-title");
           const rawTitle = title?.textContent?.trim() ?? "";
+          if (root.classList?.contains("corpse-mound")) {
+            translateNode(root, CORPSE_MOUND_CHOICES);
+            return;
+          }
           const mine = (rawTitle in DIALOG_TITLES)
             || DIALOG_TITLE_PATTERNS.some(re => re.test(rawTitle))
             || DIALOG_TITLE_I18N.some(key => game.i18n?.localize(key) === rawTitle);
@@ -4835,6 +5183,7 @@ Hooks.once("ready", () => {
 Hooks.on("canvasInit", () => {
   if (!game.modules.get("ember")?.active) return;
   try {
+    patchSchematicLabels();
     patchMapMarkerLabels();
   } catch (err) {
     warn("地图标记名补丁失败，已跳过：", err);
